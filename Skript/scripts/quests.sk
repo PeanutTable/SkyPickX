@@ -1,0 +1,13 @@
+command /moneyvoucher <int> <player>:
+	trigger:
+		if player has permission "voucher.give":
+			give arg-2 glowing paper named "&a$&2Money Voucher&a$" with lore "&8* &bRight click to claim your money!" and "&a$%arg-1%"
+on right click:
+	if name of player's held item contains "&a$&2Money Voucher&a$":
+		cancel event
+		set {_M} to uncolored line 2 of lore of player's held item
+		replace all "$" with "" in {_M}
+		set {_M} to ({_M} parsed as integer)
+		remove 1 of player's held item from player
+		add {_M} to player's balance
+		send "&aYou just got %{_M}%&a from your voucher!"

@@ -1,0 +1,62 @@
+function getBlock(i: block) :: number:
+	if {_i} = stone:
+		set {_papel} to 1
+	else if {_i} = coal ore:
+		set {_papel} to 5
+	else if {_i} = iron ore:
+		set {_papel} to 10
+	else if {_i} = diamond ore:
+		set {_papel} to 20
+	else if {_i} = gold ore:
+		set {_papel} to 25
+	else if {_i} = obsidian:
+		set {_papel} to 50
+	else if {_i} = bedrock:
+		set {_papel} to 999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+	return {_papel}
+
+
+function getExpReq(p: player) :: number:
+	set {_uuid} to {_p}'s uuid
+	if {levelrequirements::%{_uuid}%} is not set:
+		set {_papel} to 30
+	else:
+		set {_papel} to {levelrequirements::%{_uuid}%}
+	return {_papel}
+
+
+function getLvl(p: player) :: number:
+	set {_uuid} to {_p}'s uuid
+	if {levels::%{_uuid}%} is not set:
+		set {_papel} to 0
+	else:
+		set {_papel} to {levels::%{_uuid}%}
+	return {_papel}
+
+
+
+command /resetlevelrequirement:
+	trigger:
+		set {levelrequirements::%player's uuid%} to 30
+		set {levels::%player's uuid%} to 0
+
+
+on break:
+	set {_block} to event-block
+	set {_value} to getBlock({_block})
+	if {_value} is set:
+		add {_value} to {xp::%player's uuid%}
+		set {_req} to getExpReq(player)
+		if {xp::%player's uuid%} is greater than {_req}-1:
+			set {xp::%player's uuid%} to 0
+			set {levelrequirements::%player's uuid%} to {_req}*2
+			add 1 to {levels::%player's uuid%}
+			send "&aYou leveled up to level %{levels::%player's uuid%}% you need %{levelrequirements::%player's uuid%}% to level up again"
+			if {levels::%player's uuid%} = 1000:
+				send "&aWow! you reached level 1000! Heres a gift!"
+				give player 64 crying obsidian named "&5Super Compressed Obsidian"
+
+
+on chat:
+	set {_lvl} to getLvl(player)
+	set chat format to "&7[&3%{_lvl}%&7] &r%player's display name% &7-> &f%message%"

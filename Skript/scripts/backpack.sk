@@ -1,0 +1,129 @@
+script options:
+    $ use permissions
+
+# The two lines of code above are to enable skQuery's access to editing permissions. Do not remove; system is incompatible # without.
+
+
+options:
+# DEFAULT amount of rows in the average backpack.
+
+
+    dSlots: 2
+
+
+# EXPANDED amount of rows in the next backpack.
+
+
+    bSlots: 3
+
+
+# LEGACY amount of rows in the legacy backpack.
+
+
+    lSlots: 5
+
+# WARNING: Do not edit code below this text without knowing what you're doing.
+command /grant [<player>] [<string>]:
+	permission: sk.grant
+	trigger:
+		if arg-1 isn't set:
+			send "&7Please define arguments. &3/grant &b<player> <default/expanded/legacy>"
+			stop
+		if arg-1 isn't set:
+			if arg-2 isn't set:
+				send "&7Please define arguments. &3/grant &b<player> <default/expanded/legacy>"
+				stop
+		else:
+			if arg-2 isn't set:
+				send "&7Please define arguments. &3/grant &b<player> <default/expanded/legacy>"
+				stop
+		if arg-1 is set:
+			if arg-2 is set:
+				if arg-2 is "default":
+					send "&7You've granted &b%arg-1% &7the &bDefault&7 backpack."
+					send "&7Your backpack was updated to &bDefault &7size. Any lost items will not be refunded." to arg-1
+					add "backpack.default" to arg-1's permissions
+					remove "backpack.extra" from arg-1's permissions
+					remove "backpack.legacy" from arg-1's permissions
+					stop
+				if arg-2 is "expanded":
+					send "&7You've granted &b%arg-1% &7the &bExpanded&7 backpack."
+					send "&7Your backpack was updated to &bExpanded &7size. Any lost items will not be refunded." to arg-1
+					add "backpack.extra" to arg-1's permissions
+					remove "backpack.default" from arg-1's permissions
+					remove "backpack.legacy" from arg-1's permissions
+					stop
+				if arg-2 is "legacy":
+					send "&7You've granted &b%arg-1% &7the &bLegacy&7 backpack."
+					send "&7Your backpack was updated to &bLegacy &7size. Any lost items will not be refunded." to arg-1
+					add "backpack.legacy" to arg-1's permissions
+					remove "backpack.default" from arg-1's permissions
+					remove "backpack.extra" from arg-1's permissions
+					stop
+				if arg-2 is not "default", "expanded", or "legacy":
+					send "%nl%&7Please provide a valid size. Optional backpack sizes are: &b""default"", ""expanded"", or ""legacy""!"
+
+
+on load:
+	delete {openedothers::*}
+	loop all players:
+		delete {backpack::%loop-player's uuid%::open}
+	broadcast "&bBackpacks.sk &7Made by Bluze"
+command /backpack:
+	aliases: bp
+	trigger:
+
+		set {backpack::%player's uuid%::open} to "true"
+		if player has permission "backpack.legacy":
+			open chest with {@lSlots} rows named "&8%player%&8's Backpack (Legacy)" to player
+			wait 1 tick
+			set {_num} to 0
+			loop {backpack::%{backpack::%player's uuid%::open}%::*}:
+				set slot {_num} of player's current inventory to loop-value
+				add 1 to {_num}
+			set {_size} to {@lSlots} * 9
+			loop {_size} times:
+				set {backpack::%{backpack::%player's uuid%::open}%::%loop-number - 1%} to slot "%loop-number - 1%" parsed as an integer of current inventory of player
+			stop
+		if player has permission "backpack.extra":
+			open chest with {@bSlots} rows named "&8%player%&8's Backpack (Expanded)" to player
+			wait 1 tick
+			set {_num} to 0
+			loop {backpack::%{backpack::%player's uuid%::open}%::*}:
+				set slot {_num} of player's current inventory to loop-value
+				add 1 to {_num}
+			set {_size} to {@bSlots} * 9
+			loop {_size} times:
+				set {backpack::%{backpack::%player's uuid%::open}%::%loop-number - 1%} to slot "%loop-number - 1%" parsed as an integer of current inventory of player
+			stop
+		if player has permission "backpack.default":
+			open chest with {@dSlots} rows named "&8%player%&8's Backpack" to player
+			wait 1 tick
+			set {_num} to 0
+			loop {backpack::%{backpack::%player's uuid%::open}%::*}:
+				set slot {_num} of player's current inventory to loop-value
+				add 1 to {_num}
+			set {_size} to {@dSlots} * 9
+			loop {_size} times:
+				set {backpack::%{backpack::%player's uuid%::open}%::%loop-number - 1%} to slot "%loop-number - 1%" parsed as an integer of current inventory of player
+			stop
+
+on inventory close:
+	if player has permission "backpack.legacy":
+		set {_size} to {@lSlots} * 9
+		loop {_size} times:
+			set {backpack::%{backpack::%player's uuid%::open}%::%loop-number - 1%} to slot "%loop-number - 1%" parsed as an integer of current inventory of player
+		delete {backpack::%player's uuid%::open}
+		stop
+	if player has permission "backpack.extra":
+		set {_size} to {@bSlots} * 9
+		loop {_size} times:
+			set {backpack::%{backpack::%player's uuid%::open}%::%loop-number - 1%} to slot "%loop-number - 1%" parsed as an integer of current inventory of player
+		delete {backpack::%player's uuid%::open}
+		stop
+	if player has permission "backpack.default":
+		set {_size} to {@dSlots} * 9
+		loop {_size} times:
+			set {backpack::%{backpack::%player's uuid%::open}%::%loop-number - 1%} to slot "%loop-number - 1%" parsed as an integer of current inventory of player
+		delete {backpack::%player's uuid%::open}
+		stop

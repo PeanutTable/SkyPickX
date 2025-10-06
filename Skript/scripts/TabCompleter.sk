@@ -1,0 +1,23 @@
+# Skript dont seems to like to have on tab completer in the same file, then the command....
+# Just add it and ignore it, the Playervault.sk will handle it.....
+# Have fun.
+
+
+on tab completer for "/pv":
+	argument at 2 is not set
+	set {_n} to getMaxVault(player)
+	loop {_n} times:
+		add 1 to {_g}
+		add "%{_g}%" to completions
+		
+on tab completer for "/pvadmin":
+	argument at 2 is not set:
+		loop all players:
+			add "%loop-player%" to completions
+	argument at 3 is not set:
+		set {_x} to argument at 2 parsed as player
+		set {_n} to getMaxVault({_x})
+		loop {_n} times:
+			add 1 to {_g}
+			add "%{_g}%" to completions
+		

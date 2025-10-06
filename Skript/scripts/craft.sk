@@ -1,0 +1,5 @@
+on craft:
+	cancel event
+	
+on item damage:
+    cancel event

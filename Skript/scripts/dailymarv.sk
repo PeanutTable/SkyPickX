@@ -1,0 +1,4 @@
+every 3600 seconds in world "world":
+  loop players where [input's world is event-world]:
+    loop-player has a iron block named "&bFactory"
+    give loop-player chest named "&aGoods"

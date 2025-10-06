@@ -1,0 +1,4 @@
+on drink milk:
+	wait 5 ticks
+	apply haste 3 to player for 90 seconds
+	apply blindness 3 to player for 3 seconds

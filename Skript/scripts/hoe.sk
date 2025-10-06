@@ -1,0 +1,39 @@
+options:
+    shr: 1 #radius for stone hoe AROUND the block
+    ihr: 2 #radius for iron hoe AROUND the block
+    dhr: 3 #radius for diamond hoe AROUND the block
+
+    particles: 1 #1 for particles, 0 for none
+
+on mine:
+    if event-block is ripe wheat plant, ripe carrot plant or ripe potato plant:
+
+        if player's tool is stone hoe:
+            set {_r} to {@shr}
+        if player's tool is iron hoe:
+            set {_r} to {@ihr}
+        if player's tool is diamond hoe named "&b&lMagical Hoe":
+            set {_r} to {@dhr}
+
+        loop all blocks in radius {_r} around event-block:
+
+            If loop-block is ripe wheat plant:
+                set {_} to random integer from 1 to 3
+                give player 1 wheat
+                loop {_} times:
+                    give player 1 seeds
+
+            if loop-block is ripe potato plant:
+                set {_} to random integer from 1 to 3
+                loop {_} times:
+                    give player 1 potato
+
+            if loop-block is ripe carrot plant:
+                set {_} to random integer from 1 to 3
+                loop {_} times:
+                    give player 1 carrot
+
+            if loop-block is ripe wheat plant, ripe potato plant or ripe carrot plant:
+                if {@particles} is 1:
+                    show 100 (slime with speed 0) at loop-block
+                set loop-block to air

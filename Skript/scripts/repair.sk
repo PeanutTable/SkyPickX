@@ -1,0 +1,10 @@
+on command "/sethome":
+	cancel event
+	
+on command "/home":
+	cancel event
+	
+
+on command "/pl":
+	cancel event
+	send %player% "no"

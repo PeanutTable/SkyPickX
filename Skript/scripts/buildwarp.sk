@@ -1,0 +1,10 @@
+command buildwarp:
+  permission:op
+  trigger:
+    set {bwarp} to the block at location of player
+    send "build warp set" to the player
+	
+command build:
+	trigger:
+		teleport player to {bwarp}
+	

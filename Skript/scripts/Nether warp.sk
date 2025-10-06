@@ -1,0 +1,9 @@
+command netherwarp:
+  permission:op
+  trigger:
+    set {netherwarp} to the block at location of player
+    send "Nether warp set" to the player
+	
+on right click:
+  if player's tool is paper named "&cNether Token":
+    teleport player to {netherwarp}

@@ -1,0 +1,8 @@
+on join:
+	set join message to "&2[&1+&2] %player%"
+
+on quit:
+	set leave message to "&2[&4-&2] %player%"
+	
+on first join:
+	broadcast "&cWelcome &6%player%&c! &7[#&e%{uniquejoins}%&7]"

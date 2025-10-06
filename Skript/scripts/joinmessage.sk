@@ -1,0 +1,10 @@
+on join:
+	wait 20 ticks
+	send "&bWelcome Player To &aSkyPickX&b, The Number &a1 &bUnique Skymine Server. If you have any questions please ask in our discord &a(/disord)&b. Happy Minings!" to player
+options:
+	version: 1.0
+	title: Welcome back, &3%player% #Just replace this message with whatever you want
+	subtitle: Hope you enjoy your stay! #Same goes for the subtitle!
+#|---------|CODE|---------|#
+on join:
+	send player title "{@title}" with subtitle "{@subtitle}" for 5 seconds

@@ -1,0 +1,74 @@
+command /spawnTNT [<integer>] [<integer>] [<integer>] [<integer>]:
+	permission: staff
+	trigger:
+		if arg-1 is not set:
+			send "&c&lTNT: &fChoose the amount of TNT that spawns in the map!"
+		else if arg-2 is not set:
+			send "&c&lTNT: &fPlease choose the time it takes the TNT to explode."
+		else if arg-3 is not set:
+			send "&c&lTNT: &fPlease choose the Y-Level the TNT drops at."
+		else if arg-4 is not set:
+			send "&c&lTNT: &fPlease choose the explosion power."
+		else:
+			if {world} is not set:
+				send "&c&lTNT: &fUh oh, looks like you don't have a world set for the TNT to spawn in /setworld"
+			else:
+				spawnTNT(player, arg-1, arg-2, arg-3)
+				set {explosionPower} to arg-4
+
+on tab complete of "/spawnTNT":
+	set tab completions for position 1 to "Amount of TNT that spawns in"
+	set tab completions for position 2 to "Time it takes for the TNT to explode"
+	set tab completions for position 3 to "Y-Level the TNT drops from"
+	set tab completions for position 4 to "Explosion Power"
+
+function spawnTNT(p: player, a: integer, f: integer, y: integer):
+	set {_fuseTime} to {_f} * 20
+	set {_n} to nbt compound from "{Fuse:%{_fuseTime}%s}"
+	broadcast "&c&lTNT: &fTNT is now dropping from the sky (Amount: &c%{_a}%&f)"
+	loop {_a} times:
+		set {_x} to a random integer between {x1} and {x2}
+		set {_z} to a random integer between {z1} and {z2}
+		spawn tnt at location({_x}, {_y}, {_z}, world("%{world}%")) with nbt {_n}
+		wait 2 ticks
+	send "&c&lTNT: &fAll &cTNT &fhas fallen" to {_p}
+
+command /tntwand:
+	permission: staff
+	trigger:
+		send "&c&lTNT WAND: &fYou have received the &cTNT &fwand, left-click to set position 1, right-click to set position 2"
+		give player blaze rod named "&c&lTNT WAND" with lore "&fLeft-click to set position 1", "&fRight-click to set position 2"
+
+on right click:
+	if player is holding blaze rod named "&c&lTNT WAND" with lore "&fLeft-click to set position 1", "&fRight-click to set position 2":
+		if player's gamemode is not creative:
+			send "&c&lTNT WAND: &fYou need to be in creative to use this."
+			cancel event
+		else:
+			cancel event
+			send "&c&lTNT WAND: &fPosition 2 has been set." to player
+			play sound "block.note_block.pling" to player
+			set {world} to player's world
+			set {x2} to player's x coordinate
+			set {z2} to player's z coordinate
+
+on left click:
+	if player is holding blaze rod named "&c&lTNT WAND" with lore "&fLeft-click to set position 1", "&fRight-click to set position 2":
+		if player's gamemode is not creative:
+			send "&c&lTNT WAND: &fYou need to be in creative to use this."
+			cancel event
+		else:
+			cancel event
+			set {world} to player's world
+			send "&c&lTNT WAND: &fPosition 1 has been set." to player
+			set {x1} to player's x coordinate
+			set {z1} to player's z coordinate
+
+on explosion prime:
+	set the yield of the explosion to {explosionPower}
+	if {explosionPower} = 1:
+		loop all players in radius 3 of event-location:
+			damage loop-player by 1
+	else:
+		loop all players in radius 2 * {explosionPower} of event-location:
+			damage loop-player by 1 * ({explosionPower} / 2)

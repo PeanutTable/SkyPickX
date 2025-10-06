@@ -1,0 +1,21 @@
+on join:
+	set {selfkill::%player's uuid%} to false
+
+on command "/kill":
+	set {selfkill::%player's uuid%} to true
+
+on death of a player:
+	if damage cause is fall:
+		set {selfkill::%player's uuid%} to true
+	if damage cause is void:
+		set {selfkill::%player's uuid%} to true
+	if damage cause is block explosion:
+		set {selfkill::%player's uuid%} to true
+	else:
+		if {selfkill::%player's uuid%} is false:
+			if attacker is a player:
+				if attacker is not victim:
+					give attacker a sunflower named "&bToken"
+					stop
+		else:
+			set {selfkill::%player's uuid%} to false

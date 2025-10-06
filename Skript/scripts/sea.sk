@@ -1,0 +1,9 @@
+command seas:
+  permission:op
+  trigger:
+    set {sea} to the block at location of player
+    send "Nether warp set" to the player
+	
+on right click:
+  if player's tool is light blue dye named "&1Sea Star":
+    teleport player to {sea}

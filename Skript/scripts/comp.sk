@@ -1,0 +1,2 @@
+on command "Compressed":
+        make player execute command "/shop open compressed"

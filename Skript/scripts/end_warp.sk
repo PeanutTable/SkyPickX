@@ -1,0 +1,9 @@
+command endwarp:
+  permission:op
+  trigger:
+    set {endwarp} to the block at location of player
+    send "end warp set" to the player
+	
+on right click:
+  if player's tool is nether star named "&5End Token":
+    teleport player to {endwarp}

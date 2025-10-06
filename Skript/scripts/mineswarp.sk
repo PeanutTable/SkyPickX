@@ -1,0 +1,9 @@
+command minewarp:
+  permission:op
+  trigger:
+    set {mines} to the block at location of player
+    send "end wmINE" to the player
+	
+on right click:
+  if player's tool is rail named "&b&lThe Mines Warp":
+    teleport player to {mines}

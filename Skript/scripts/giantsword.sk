@@ -1,0 +1,23 @@
+on right click:
+	if name of player's held item is "&6Giant's Sword":
+		set {_waited} to the diffrence between {cooldown::%player%::sword}
+		if {_waited} is less than 20 seconds:
+			send "&cYou must wait &e%Diffrence Between 20 and {_waited}%&c to use this again" to player
+			cancel event
+		else:
+			set {cooldown::%player%::sword} to now
+			send "&6&lGiant Smash!" to player
+			spawn a giant at location of player
+			set name of last spawned entity to "Dinnerbone"
+			apply invisibility 1 to last spawned entity for 9999 minutes
+			add "{NoAI:1b}" too entity-nbt of last spawned entity
+			set tool of last spawned giant iron sword
+			play huge explosion at player
+			damage all entitys in radius of 10 by 38
+			wait 40 ticks
+			set tool of last spawned giant to air
+			kill last spawned entity
+			wait 1 tick
+			kill last spawned entity
+			wait 1 tick
+			kill last spawned entity

@@ -1,0 +1,13 @@
+options:
+    top: &4&l[---[&4&lRules&4&l]---]
+ 
+command /rules:
+    trigger:
+        send "{@top}"
+        send "&cNo Hacking"
+        send "&cDont Be Toxic"
+        send "&cNo Links/Advertise in pub chat"
+        send "&cNo Spawn Camping"
+        send "&cNo Targeting"
+        send "&cNo Spamming"
+        send "{@top}"

@@ -1,0 +1,136 @@
+#HoloStats [Big_Boi32]
+#======================================================
+#CONFIG
+
+options:
+	#the variable used for the kills leaderboard.
+	kills variable: {kills::*}
+	#the variable used for the kills leaderboard.
+	mobkills variable: {mobkills::*}
+	#the variable used for the kills leaderboard.
+	blocksbroken variable: {blocksbroken::*}
+	#the amount of lines per leaderboard.
+	board size: 10
+
+#======================================================
+#CODE
+
+function leaderboardReload(n: text):
+	if {_n} is "Mob Kills":
+		set {_l::*} to sorted {@mobkills variable} from highest to lowest with format "@index&7 - @value Mob Kills"
+	if {_n} is "Kills":
+		set {_l::*} to sorted {@kills variable} from highest to lowest with format "@index&7 - @value Kills"
+	if {_n} is "Blocks Broken":
+		set {_l::*} to sorted {@blocksbroken variable} from highest to lowest with format "@index&7 - @value Blocks Broken"
+	loop {_l::*}:
+		if loop-index parsed as int is more than {@board size}:
+			stop loop
+		set {_1::*} to loop-value split at " "
+		set {_1::1} to "%uncoloured {_1::1} parsed as offlineplayer%&7"
+		set {_l::%loop-index%} to "%{_1::*}%"
+		replace all "," and "and " with "" in {_l::%loop-index%}
+
+	loop {holostats.list::*}:
+		if {_n} is "Kills":
+			if loop-index contains "Mob Kills":
+				continue loop
+		loop-index contains {_n}
+		loop {_l::*}:
+			if loop-index-2 parsed as int is more than {@board size}:
+				stop loop
+			if loop-index-2 parsed as int is more than 10:
+				stop loop
+			if loop-index-2 is "1":
+				set {_45} to "&6"
+			else if loop-index-2 is "2":
+				set {_45} to "&7"
+			else if loop-index-2 is "3":
+				set {_45} to "&4"
+			else:
+				set {_45} to "&c"
+			set line (loop-index-2 parsed as int + 1) of loop-value-1 to "%{_45}%%loop-index-2%&7 - %{_45}%%loop-value-2%"
+
+command /holostats [<text>] [<text>] [<text>]:
+	permission: holostats.*
+	trigger:
+		if arg-1 is "create":
+			if arg-3 is not set:
+				send "&c/holostats create (leaderboard type) (name)"
+				stop
+			if arg-3 contains " ":
+				send "&c/holostats create (leaderboard type) (name)"
+				stop
+			loop {holostats.list::*}:
+				if loop-index contains " %arg-3%":
+					send "&cThat name is already in use."
+					stop
+			if arg-2 contains "mobkills":
+				set {_1} to "Mob Kills"
+			else if arg-2 contains "kill":
+				set {_1} to "Kills"
+			else if arg-2 contains "blocksbroken":
+				set {_1} to "Blocks Broken"
+			else:
+				send "&c/holostats create (kills | mobkills | blocksbroken) (name)"
+				stop
+			create new holo with lines "&7-----------< &cTop %{_1}% &7>-----------" at location 1 above player and store in {holostats.list::%{_1}% - %arg-3%}
+			send "&bSuccessfully Created %{_1}% &bHologram named ""%arg-3%&b"""
+			leaderboardReload({_1})
+			set {holostats.list2::%{_1}% - %arg-3%} to location 1 above player
+		else if arg-1 is "list":
+			set {_1} to arg-2 parsed as integer
+			if {_1} is not set:
+				set {_1} to 1
+			set {_2} to rounded up (size of {holostats.list::*} / 10)
+			if {_2} is less than {_1}:
+				send "&7HoloStats List page number &c%{_1}% &7doesnt exist!"
+				stop
+			send "&7-----------< &cHoloStats List %{_1}% &7>-----------"
+			set {_4} to {_1} * 10
+			loop {holostats.list::*}:
+				add 1 to {_3}
+				if {_3} is between ({_4} - 9) and {_4}:
+					set {_5} to loop-index
+					replace all "Mob Kills - ", "Kills - " and "Blocks Broken - " with "" in {_5}
+					set {_6} to loop-index in proper case
+					send formatted "&7%{_6}% <cmd:/holostats delete %{_5}%>&c[Delete]<reset> &b[%location of loop-value%&b, world: %world of (location of loop-value)%]"
+			if {_2} is not less than ({_1} + 1):
+				send "&7Command &c/holostats list %{_1} + 1%&7 for next page."
+
+		else if arg-1 is "delete":
+			if arg-2 is set:
+				loop {holostats.list::*}:
+					if loop-index contains " %arg-2%":
+						set {_1} to loop-index
+				if {_1} is not set:
+					send "&cThat HoloStats Hologram does not exist!"
+					stop
+				delete holo {holostats.list::%{_1}%}
+				delete {holostats.list::%{_1}%}
+				delete {holostats.list2::%{_1}%}
+				send "&7Deleted hologram &7""&c%arg-2%&7"""
+		else if arg-1 is "reload":
+			leaderboardReload("Blocks Broken")
+			leaderboardReload("Kills")
+			leaderboardReload("Mob Kills")
+			send "&bReloaded all HoloStats Leaderboards" to player
+			send "Reloaded all HoloStats Leaderboards | %time% | This is automatically happens every minute." to console
+		else if arg-1 is "wipe":
+			loop {holostats.list::*}:
+				set {_1} to 2
+				loop 10 times:
+					delete line {_1} of loop-value-1
+			send "&cWiped all stats from every HoloStats leaderboard!"
+		else:
+			send "&7-----------< &cHoloStats Help &7>-----------%nl%&c/HoloStats Create (kills | mobkills | blocksbroken) (name) &7-> create a new leaderboard%nl%&c/HoloStats List &7-> Get a list of all HoloStats leaderboards%nl%&c/HoloStats Delete (name)&7 -> Delete a leaderboard%nl%&c/HoloStats reload &7-> Reload all leaderboards (this happens automatically)%nl%&c/HoloStats Wipe &7-> Wipe all leaderboards%nl%&7-----------< &cHoloStats Help &7>-----------"
+
+every 1 minute:
+	console command "/holostats reload"
+
+on skript start:
+	loop {holostats.list2::*}:
+		set {_5} and {_6} to loop-index
+		replace all "Mob Kills", "Kills" and "Blocks Broken" with "" in {_5}
+		replace all {_5} with "" in {_6}
+		create new holo with lines "&7-----------< &cTop %{_6}% &7>-----------" at location of loop-value and store in {holostats.list::%loop-index%}
+	console command "/holostats reload"

@@ -1,0 +1,2 @@
+on item damage:
+    cancel event

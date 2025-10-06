@@ -1,0 +1,26 @@
+[
+  {
+    "uuid": "f87fcfda-ec9a-453e-afca-7061ab77b7c0",
+    "name": "AllergyTable",
+    "level": 4,
+    "bypassesPlayerLimit": false
+  },
+  {
+    "uuid": "310b28ad-2927-4c63-af3e-7c55e17dddc2",
+    "name": "ARIYA10",
+    "level": 4,
+    "bypassesPlayerLimit": false
+  },
+  {
+    "uuid": "a2f3f9b4-f52e-4c23-8339-28ea53b78adc",
+    "name": "ParkerProGaming",
+    "level": 4,
+    "bypassesPlayerLimit": false
+  },
+  {
+    "uuid": "9f26e1ef-786b-464b-b4df-1197e773f6c7",
+    "name": "PeanutTable",
+    "level": 4,
+    "bypassesPlayerLimit": false
+  }
+]

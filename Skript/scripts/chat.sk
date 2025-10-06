@@ -1,0 +1,83 @@
+#ChatReact skript 1.0, created by DereWah / DereX
+
+Options:
+	#You can edit these as you like, to fit the style of your server or to translate the messages.
+	p: &7[&bSkyPickX&7]
+	WordAdded: &aThe word %arg 2%&a has been added to the list.
+	WordRemoved: &aThe word %arg 2%&a has been removed from the list.
+	WordMissing: &aPlease type a word to add or remove form the list.
+	ChatReactAnnounce: &eNext player to write &6&l%{_word}% &ewins a prize!
+	ChatReactWinner: &6&l%player%&e has written the word first! &8%{_time}%
+	ChatReactPrize: &aYou have won %{_prize}%&a $
+	WordRemovedError: &aThe word %arg 2%&a is not in the list!
+	WordAddedError: &aThe word %arg 2%&a already is in the list!
+	#Tre prize you earn for typing a word first is a random amount of money between these 2 values.
+	#Tweak them as you like, for a fixed amount of money set them to the same value
+	PrizeMin: 100
+	PrizeMax: 1000
+	#This is the minimum amount of players that have to be online for the ChatReact announce to automatically start.
+	MinimumPlayerCount: 1
+	
+	
+command /chatreact [<text>] [<text>]:
+	permission: derewah.chatreact
+	trigger:
+		if arg 1 is not set:
+			chatReact()
+		else if arg 1 is "add":
+			if arg 2 is set:
+				if {ChatReact::*} does not contain arg 2:
+					add arg 2 to {ChatReact::*}
+					send message "{@p} {@WordAdded}"
+				else:
+					send message "{@p} {@WordAddedError}"
+			else:
+				send message "{@p} {@WordMissing}"			
+		else if arg 1 is "remove":
+			if arg 2 is set:
+				if {ChatReact::*} contains arg 2:
+					remove arg 2 from {ChatReact::*}
+					send message "{@p} {@WordRemoved}"					
+				else:
+					send message "{@p} {@WordRemovedError}"
+			else:
+				send message "{@p} {@WordMissing}"
+		else if arg 1 is "list":
+			loop {ChatReact::*}:
+				add 1 to {_count}
+				send message "&e%{_count}%: &6%loop-value%"
+		else if arg 1 is "debug":
+			delete {ChatReact.active}
+			delete {ChatReact.timer}
+		else:
+			send message "&c/chatreact add|remove|list|debug"
+			
+
+#Every 600 seconds there's a 50% chance that a ChatReact announce automatically is sent.
+#This is to prevent players from trying to predict when a ChatReact announce is sent.
+every 100 seconds:
+	set {_x} to a random integer between 1 and 2
+	if {_x} is 1:
+		set {_playercount} to number of all players
+		if {_playercount} >= {@MinimumPlayerCount}:
+			chatReact()
+	
+	
+function chatReact():
+	set {_word} to a random string out of {ChatReact::*}
+	send message "{@p} {@ChatReactAnnounce}" to all players
+	set {ChatReact.active} to {_word}
+	set {ChatReact.timer} to now
+		
+on chat:
+	if {ChatReact.active} is set:
+		if "%message%" is "%{ChatReact.active}%":
+			delete {ChatReact.active}
+			set {_time} to difference between now and {ChatReact.timer}
+			send message "{@p} {@ChatReactWinner}" to all players
+			delete {ChatReact.timer}
+			cancel event
+			set {_prize} to a random integer between {@PrizeMin} and {@PrizeMax}
+			add {_prize} to player's balance
+			send message "{@p} {@ChatReactPrize}"
+	

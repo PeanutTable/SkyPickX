@@ -1,0 +1,19 @@
+command /afk:
+    trigger:
+        teleport player to {afkwarp}
+
+on load:
+        set {location} to location(271,4,18)
+every 3 seconds:
+  loop all players:
+    if distance between loop-player's location and {location} is less than 1:
+      set {_amount} to random integer between 1 and 2
+      set {_drop} to {_amount} of diamond or coal or iron ingot or stone
+      give {_drop} to loop-player
+	  
+	  
+command /afkwarp:
+  permission:op
+  trigger:
+    set {afkwarp} to the block at location of player
+    send "end warp set" to the player

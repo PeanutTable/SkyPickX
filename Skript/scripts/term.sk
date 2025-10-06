@@ -1,0 +1,87 @@
+variables:
+    {termlc.**} = 50
+    {termrc.**} = 10
+    
+command /terminatorarrow [<integer>]:
+    permission: op
+    trigger:
+        if arg 1 is set:
+            set {termlc.%server%} to arg 1
+            send "&7Terminator Arrow damage has been set to &7&l%arg 1%!" to player
+        if arg 1 is not set:
+            send "&7Terminator Arrow damage has been set to &7&l10 &7as default damage!" to player
+            set {termlc.%server%} to 10
+
+command /terminatorability [<integer>]:
+    permission: op
+    trigger:
+        if arg 1 is set:
+            set {termrc.%server%} to arg 1
+            send "&7Terminator Ability damage has been set to &7&l%arg 1%!" to player
+        if arg 1 is not set:
+            send "&7Terminator Ability damage has been set to &7&l10 &7as default damage!" to player
+            set {termrc.%server%} to 10
+
+on left click:
+    if name of player's held item is "&dTerminator":
+        if the player have 3 arrow:
+            chance of 30%:
+                set {_block} to block 2 meters infront of player
+                remove 3 arrows from player
+                spawn arrow 1.5 meters above and 2 meter infront and -1 meter to the right of player
+                push last spawned entity in direction of player at speed 3
+                set {_arrow1} to last spawned entity
+                spawn arrow 1.5 meters above and 2 meter infront and 1 meter to the right of player
+                push last spawned entity in direction of player at speed 3
+                set {_arrow2} to last spawned entity
+                spawn arrow 1.5 meters above and 2 meter infront of player
+                push last spawned entity in direction of player at speed 3
+                set {_arrow3} to last spawned entity
+                loop 10 times:
+                    play smoke at {_arrow1}
+                    play smoke at {_arrow2}
+                    play smoke at {_arrow3}
+                    wait 1 tick
+                stop
+            else:
+                set {_block} to block 2 meters infront of player
+                spawn arrow 1.5 meters above and 2 meter infront and -1 meter to the right of player
+                push last spawned entity in direction of player at speed 3
+                set {_arrow1} to last spawned entity
+                spawn arrow 1.5 meters above and 2 meter infront and 1 meter to the right of player
+                push last spawned entity in direction of player at speed 3
+                set {_arrow2} to last spawned entity
+                spawn arrow 1.5 meters above and 2 meter infront of player
+                push last spawned entity in direction of player at speed 3
+                set {_arrow3} to last spawned entity
+                loop 10 times:
+                    play smoke at {_arrow1}
+                    play smoke at {_arrow2}
+                    play smoke at {_arrow3}
+                    wait 1 tick
+                stop
+        else:
+            send "&cThere aren't any arrows in your inventory left!" to player
+            
+on right click:
+    if name of player's held item is "&dTerminator":
+        set {_waited} to difference between {cooldown::%player%::sword} and now
+        if {_waited} is less than 3 seconds:
+            send "&cYou must wait &e%difference between 3 seconds and {_waited}%&e &cto use this again!" to player
+            cancel the event
+        else:
+            set {cooldown::%player%::sword} to now
+            cancel event
+            spawn armor stand 1 meter above player
+            add "{Invisible:1b}" to nbt of last spawned entity
+            wait 1 tick
+            push last spawned entity in direction of player at speed 5
+            loop 30 times:
+                play squid ink at last spawned entity
+                loop all mobs in radius 4 around last spawned entity:
+                    damage loop-mob by {termrc.%server%} hearts
+                wait 1 tick
+            kill last spawned entity
+
+
+            

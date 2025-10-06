@@ -1,0 +1,29 @@
+command /marv:
+    permission: op
+    permission message: "no"
+    trigger:
+        spawn 1 iron golem at location of player
+        set name of last spawned entity to "&4Marv"
+        apply slowness 255 to last spawned entity for 999 days
+        apply regeneration 225 to last spawned entity for 999 days
+        set {kitnpc} to location of player
+command /killmarv:
+    permission: op
+    permission message: "no"
+    trigger:
+        loop all entities:
+            name of loop-entity contains "&4Marv"
+            kill loop-entity
+every second:
+    loop all entities:
+        name of loop-entity contains "&4Marv"
+        teleport loop-entity to {kitnpc}
+on damage:
+    name of victim contains "&4Marv"
+    cancel event
+on right click on entity:
+    if player's held item is chest named "&aGoods":
+        name of clicked entity contains "&4Marv"
+        send "&6&lMarv:&6 Oi Thanks for the delivery mate" to player
+        execute console command "eco give %player% 40000"
+        remove player's held item from player's inventory

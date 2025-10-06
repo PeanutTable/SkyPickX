@@ -1,0 +1,18 @@
+command /daily:
+	description: Give the command sender some cake!
+	cooldown: 1 day
+	cooldown message: You need to wait &l%remaining time% &rto use this command again!
+	cooldown bypass: cake.nocooldown
+	
+	#See https://skriptlang.github.io/Skript/expressions.html#ExprCmdCooldownInfo for more info
+	#on the expressions you can use in a cooldown message.
+	
+	trigger:
+		if the player's inventory doesn't have space for cake:
+			send "&cYou don't have space for the daily key in your inventory! :("
+			cancel command cooldown 
+	  		#This is used so the player doesn't have to wait 1 minute before
+			#using the command again if they didn't have space for cake.
+		else:
+			make console execute command "/crate key %player% daily 1"
+			send "Here you go!"

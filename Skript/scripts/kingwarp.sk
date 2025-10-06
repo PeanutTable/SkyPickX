@@ -1,0 +1,9 @@
+command kingwarp :
+  permission:op
+  trigger:
+    set {kingwarp} to the block at location of player
+    send "warp king set" to the player
+	
+on right click:
+  if player's tool is golden nugget named "&6King Coin":
+    teleport player to {kingwarp}

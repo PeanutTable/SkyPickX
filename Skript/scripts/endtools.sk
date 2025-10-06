@@ -1,0 +1,32 @@
+command /giveeffectitems:
+    permission: effect.items
+    trigger:
+        give player prismarine shard named "&dEnd Drill"
+        give player redstone dust named "&cHealing Redstone"
+        give player rabbit's foot named "&aRabbit's Foot"
+        give player diamond hoe named "&bSpeed Hoe"
+
+
+function clearEffects(p: player):
+    remove haste from {_p}
+    remove regeneration from {_p}
+    remove speed from {_p}
+    remove jump boost from {_p}
+
+
+on player tool change:
+    clearEffects(player)
+    wait 2 ticks
+    if player's tool is prismarine shard named "&dEnd Drill":
+        apply potion of haste of tier 10 to player for 999 days
+    if player's tool is redstone dust named "&cHealing Redstone":
+        apply potion of regeneration of tier 2 to player for 999 days
+    if player's tool is rabbit's foot named "&aRabbit's Foot":
+        apply potion of jump boost of tier 2 to player for 999 days
+    if player's tool is diamond hoe named "&bSpeed Hoe":
+        apply potion of speed of tier 1 to player for 999 days
+        
+
+on swap hand items:
+    event-player's offhand tool is prismarine shard or redstone dust or rabbit's foot or diamond hoe:
+        clearEffects(player)

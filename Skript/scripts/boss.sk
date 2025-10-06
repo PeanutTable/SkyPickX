@@ -1,0 +1,47 @@
+on command "/zombiet2":
+	cooldown: 1 minute
+	make console execute command "/boss spawn zombiet2"
+	
+on command "zombiet1":
+	cooldown: 1 minute
+	make console execute command "/boss spawn zombie"
+	
+on command "zombiet3":
+	cooldown: 1 minute
+	make console execute command "/boss spawn zombiet3"
+	
+	
+	
+	
+command bosst1:
+  permission:op
+  trigger:
+    set {bosst1} to the block at location of player
+    send "bosst1 set" to the player
+	
+on right click:
+  if player's tool is red dye named "&c&lT1 Boss Warp":
+    teleport player to {bosst1}
+	
+	
+command bosst2:
+  permission:op
+  trigger:
+    set {bosst2} to the block at location of player
+    send "bosst2 set" to the player
+	
+on right click:
+  if player's tool is red dye named "&c&lT2 Boss Warp":
+    teleport player to {bosst2}
+	
+	
+	
+command bosst3:
+  permission:op
+  trigger:
+    set {bosst3} to the block at location of player
+    send "bosst3 set" to the player
+	
+on right click:
+  if player's tool is red dye named "&c&lT3 Boss Warp":
+    teleport player to {bosst3}

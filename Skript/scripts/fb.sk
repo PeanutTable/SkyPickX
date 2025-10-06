@@ -1,0 +1,41 @@
+#NightVision 1.0 by RoyalBiskit
+
+#////// OPTIONS ///////////////////////////////////
+
+options:
+	Prefix: &8[&a&lNight&7&lVision&8]
+	JoinMessage: &7Toggle night vision with /nv
+	EnableMessage: &7Night vision has been enabled. Do /nv to toggle
+	DisableMessage: &7Night vision has been disabled. Do /nv to toggle
+	NoPermission: &cNo Permission!
+	
+#////// THE SKRIPT //////////////////////////////////////////
+#Do not touch unless you know what you are doing!
+
+
+
+
+
+variables:
+	{nightvision.mode.%player%} = "False"
+on load:
+	message "Night Vision Enabled" to console
+on join:
+	if player has permission "nightvision.enable":
+		wait 28 ticks
+		message "{@Prefix} {@JoinMessage}"
+command /nightvision:
+	aliases: nv
+	permission: nightvision.enable
+	permission message: {@NoPermission}
+	trigger:
+		if {nightvision.mode.%player%} is "False":
+			message "{@Prefix} {@EnableMessage}"
+			set {nightvision.mode.%player%} to "True"
+			apply night vision to the player for 100000 seconds
+		else:
+			if {nightvision.mode.%player%} is "True":
+				message "{@Prefix} {@DisableMessage}"
+				set {nightvision.mode.%player%} to "False"
+				remove night vision from the player
+			

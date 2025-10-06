@@ -1,0 +1,177 @@
+on break of iron ore:
+    cancel event
+    set block to air
+    give player iron ingot
+
+on break of stone:
+    cancel event
+    set block to air
+    give player stone
+
+on break of diamond ore:
+    cancel event
+    set block to air
+    give player diamond
+
+on break of gold ore:
+    cancel event
+    set block to air
+    give player gold ingot
+
+on break of emerald ore:
+    cancel event
+    set block to air
+    give player emerald
+
+on break of coal ore:
+    cancel event
+    set block to air
+    give player coal
+	
+on break of obsidian:
+    cancel event
+    set block to air
+    give player obsidian
+	
+on break of coal block:
+    cancel event
+    set block to air
+    give player coal block
+	
+on break of iron block:
+    cancel event
+    set block to air
+    give player iron block
+	
+on break of diamond block:
+    cancel event
+    set block to air
+    give player diamond block
+	
+on break of gold block:
+    cancel event
+    set block to air
+    give player gold block
+	
+on break of netherite block:
+    cancel event
+    set block to air
+    give player netherite block
+	
+on break of ancient debris:
+    cancel event
+    set block to air
+    give player ancient debris
+	
+on break of end stone:
+    cancel event
+    set block to air
+    give player end stone
+	
+on break of end stone bricks:
+    cancel event
+    set block to air
+    give player end stone bricks
+	
+on break of purpur block:
+    cancel event
+    set block to air
+    give player purpur block
+	
+on break of magenta stained glass:
+    cancel event
+    set block to air
+    give player 4 purple dye named "&dPurple Shard"
+	
+on break of cyan wool:
+    cancel event
+    set block to air
+    give player cyan wool
+	
+on break of black glazed terracotta:
+    cancel event
+    set block to air
+    give player black glazed terracotta named "&0Dark shard"
+	
+on break of cyan stained glass:
+    cancel event
+    set block to air
+    give player cyan stained glass
+	
+on break of prismarine:
+    cancel event
+    set block to air
+    give player prismarine
+	
+on break of dark prismarine:
+    cancel event
+    set block to air
+    give player dark prismarine
+	
+on break of prismarine bricks:
+    cancel event
+    set block to air
+    give player prismarine bricks
+	
+on break of sand:
+    cancel event
+    set block to air
+    give player sand
+	
+on break of sandstone:
+    cancel event
+    set block to air
+    give player sandstone
+	
+on break of lime stained glass:
+    cancel event
+    set block to air
+    give player 9 lime glazed terracotta named "&a&lDull Jade Gemstone"
+	
+on break of lime stained glass pane:
+    cancel event
+    set block to air
+    give player 5 lime glazed terracotta named "&a&lDull Jade Gemstone"
+	
+on break of yellow stained glass:
+    cancel event
+    set block to air
+    give player 9 yellow glazed terracotta named "&e&lDull Amber Gemstone"
+	
+on break of yellow stained glass pane:
+    cancel event
+    set block to air
+    give player 5 yellow glazed terracotta named "&e&lDull Amber Gemstone"
+	
+on break of red stained glass pane:
+    cancel event
+    set block to air
+    give player 5 red glazed terracotta named "&c&lDull Topaz Gemstone"
+	
+on break of red stained glass:
+    cancel event
+    set block to air
+    give player 9 red glazed terracotta named "&c&lDull Topaz Gemstone"
+
+on break of light blue stained glass:
+    cancel event
+    set block to air
+    give player 9 cyan glazed terracotta named "&b&lDull Sapphire Gemstone"
+	
+on break of purple stained glass:
+    cancel event
+    set block to air
+    give player 9 purple glazed terracotta named "&5&lDull Amethyst Gemstone"
+	
+on break of purple stained glass pane:
+    cancel event
+    set block to air
+    give player 5 purple glazed terracotta named "&5&lDull Amethyst Gemstone"
+	
+on break of light blue stained glass pane:
+    cancel event
+    set block to air
+    give player 5 cyan glazed terracotta named "&b&lDull Sapphire Gemstone"
+	
+	
+	

@@ -1,0 +1,133 @@
+on leftclick:
+    "%region at player%" doesn't contain "spawn11" or "stone"
+    if player's tool is bow named "&5&lGG Shortbow" with lore "soooo what if we just like remove the bow pullback animation":
+        cancel event
+        make player shoot arrow at speed 5
+        
+on damage:
+    if name of attacker's tool is "&5&lGG Shortbow":
+        if damage was caused by projectile:
+            if projectile is an arrow:
+                if attacker is player:
+                    set damage to 50
+        else:
+            if victim is player:
+                set damage to 50
+                
+command /shortbow:
+    trigger:
+        give bow named "&5&lGG Shortbow" with lore "soooo what if we just like remove the bow pullback animation" to player
+		
+		
+		
+		
+		
+		
+#------------------------------------------------------------
+#                     Wither Boss
+#                by Xenons (RealmMianite)
+#                Wither Enchanted Boss!
+#------------------------------------------------------------
+
+#------------------------------------------------------------
+# All here is editable!
+#------------------------------------------------------------
+
+options:
+	#---------------------------------------------------------------------------
+	#Logo is used before each message!
+	logo: &8[&4The Wither King&8]|
+	
+	#Health that wither will have when spawned
+	witherhealth: 1000
+	
+	#Name that wither will have when spawned
+	withername: &4The Wither King
+	
+	#Should wither have speed?
+	witherspeed: true
+	witherspeedlvl: 1
+	
+	#Should wither have skills?
+	witherskills: true
+	
+	#Skills
+	witherslowness: true #Gives poison 2 to the attacker randomly
+	witherminion: true #Spawns minion at the attacker randomly
+	
+	#Should broadcast go on when wither is spawned?
+	witherbroadcast: true
+	witherspawnmsg: &4HOW DARE YOU DISTURB ME IN MY DOMAIN, I WILL REDUCE YOU INTO MERE PARTICELS, LETS DANCE!
+	
+	#Rewards that player will get when wither is killed:
+	withermoneyon: true
+	withermoney: eco give %attacker% 100
+	withermoneymsg: &aYou have recieved &6100$&a!
+	
+	withercommandon: true
+	withercommand: kit wither %attacker%
+	withercommandmsg: &aYou have recieved &6Kit wither&a!
+	
+	#Should wither do broadcast on death?
+	witherdeathmsg: &4I WILL BE BACK FOR YOU!
+	#---------------------------------------------------------------------------
+	
+	
+
+#------------------------------------------------------------
+# Do NOT touch anything after this!
+#------------------------------------------------------------
+
+on load:
+	if {running.bossapi} is true:
+		stop
+	else:
+		execute console command "/sk unload %script%"
+		stop
+
+on spawn:
+	entity is a wither:
+		set name of the last spawned wither to "{@withername}"
+		set the last spawned entity's max health to {@witherhealth}
+		if {@witherspeed} is true:
+			apply speed {@witherspeedlvl} to the last spawned wither boss for 9999 minutes
+		if {@dragonbroadcast} is true:
+			broadcast "{@logo} {@witherspawnmsg}"
+			stop
+		
+on damage of wither:
+	if "%name of attacker%" is "{@withername}":
+		if {@witherskills} is true:
+			if {@witherpoison} is true:
+				chance of 5%:
+					apply slowness 1 to the attacker for 2 seconds
+			if {@witherminion} is true:
+				chance of 7%:
+					set {temp.loc} to location of the attacker
+					wait 3 ticks
+					spawn skeleton at {temp.loc}
+					set the name of the last spawned zombie to "{@withername}'s Minion"
+					set the last spawned entity's max health to 50
+					set tool of the last spawned skeleton to iron sword
+					apply speed 1 to the last spawned skeleton for 9999 minutes
+					
+on death of a wither:
+	if "%name of attacker%" is "{@withername}":
+		if {@withermoneyon} is true:
+			execute console command "{@withermoney}"
+			send "{@logo} {@withermoneymsg}" to the attacker
+		if {@withercommandon} is true:
+			execute console command "{@withercommand}"
+			send "{@logo} {@withercommandmsg}" to the attacker
+		broadcast "{@logo} {@witherdeathmsg}"
+		
+on command "/secretwither":
+	if player has permission "boss.admin":
+		spawn an wither
+		set name of the last spawned wither to "{@withername}"
+		set the last spawned entity's max health to {@witherhealth}
+		if {@witherspeed} is true:
+			apply speed {@dragonspeedlvl} to the last spawned ender dragon for 9999 minutes
+		if {@witherbroadcast} is true:
+			broadcast "{@logo} {@witherspawnmsg}"
+		stop

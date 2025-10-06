@@ -1,0 +1,5 @@
+command "/keys"
+	trigger:
+		cancel event
+		make player execute command "/shop open keys"
+	

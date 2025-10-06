@@ -1,0 +1,2 @@
+on drop:
+	cancel event

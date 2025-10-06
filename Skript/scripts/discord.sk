@@ -1,0 +1,3 @@
+command /discord:
+ trigger:
+  send "<link:https://discord.gg/vG5d8uENPs><tooltip:&bClick Me To Join The Discord Server>&b[Click This To Join The Discord Server]<reset>" to player

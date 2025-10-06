@@ -1,0 +1,7 @@
+on rightclick:
+	if player's tool is iron sword named "&6Blade Of The Dark":
+		damage all mobs in radius 8 of player by 100
+			
+command /hype:
+	trigger:
+		give player iron sword named "&6Blade Of The Dark"

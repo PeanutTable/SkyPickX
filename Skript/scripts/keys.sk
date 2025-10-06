@@ -1,0 +1,4 @@
+on command "keys":
+		make player execute command "/shop open keys"
+		
+	

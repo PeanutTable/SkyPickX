@@ -1,0 +1,7 @@
+on death:
+  if victim is player:
+    add 50 to attacker's balance
+    send message "&6You got &e$50 &6for killing a player" to attacker
+
+on block break:
+    add 1 to player's balance
